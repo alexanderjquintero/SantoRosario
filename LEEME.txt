@@ -1,0 +1,65 @@
+EL ROSARIO DE LA GOSPA — SISTEMA COMPLETO (100% OFFLINE)
+Comunidad MIR Venezuela
+
+Este archivo index.html ya contiene TODO dentro de sí:
+- Las 16 ilustraciones incrustadas en base64: la Gospa, los 4 grupos de
+  misterios y las 11 formas de rezar, cada una con su ilustración propia
+  del mismo estilo devocional.
+- Las 55 voces guía grabadas de todas las oraciones y misterios (MP3 interno):
+  suenan sin internet y sincronizadas palabra por palabra con el texto.
+- Los 861 mensajes de la Reina de la Paz (Medjugorje, 1982-2026), con opción
+  de AGREGAR mensajes nuevos con su fecha (se guardan en el dispositivo).
+- 11 formas de rezar: el Rosario de la Gospa (principal, María Reina de la Paz)
+  más Santo Rosario Tradicional, Rosario Corto, Desata los Nudos, Divina
+  Misericordia, Liberación, Sagrado Corazón, Santo Niño Jesús, San José,
+  Siete Dolores y Coronilla de San Miguel Arcángel.
+- Todos los estilos y scripts: no necesita internet para nada.
+
+CÓMO USARLO:
+1. Copia index.html (y opcionalmente manifest.json y sw.js) a cualquier carpeta.
+2. Ábrelo con doble clic en cualquier navegador (Chrome, Edge, Firefox, Safari).
+3. En el móvil: compártelo a "Guardar en archivos" y ábrelo con el navegador.
+
+ORACIÓN GUIADA:
+- Pulsa ▶ y la voz lee la oración mientras la palabra actual se resalta.
+- La velocidad (Ajustes → Velocidad) cambia la voz y el texto al mismo tiempo.
+- Si pausas, la pantalla puede apagarse según tu configuración; al reproducir
+  la app mantiene la pantalla encendida (Wake Lock) mientras rezas.
+
+MÚSICA DE FONDO (Ajustes → Música):
+- Acordes internos: 100% offline.
+- Audio propio (.mp3): se guarda en tu dispositivo y queda disponible offline.
+- YouTube: pega la URL y se reproduce en el mini-reproductor (requiere internet).
+
+COMPARTIR POR WHATSAPP (Menú ⋮ → "Compartir por WhatsApp"):
+- Prepara un mensaje listo para enviar el enlace permanente del sistema:
+  https://alexanderjquintero.github.io/SantoRosario/
+- Las etiquetas Open Graph (título, descripción e imagen og-image.jpg de
+  1200×630 con la imagen de la Virgen del inicio) hacen que WhatsApp y otras
+  redes muestren la tarjeta del sistema al compartir el enlace.
+- Para que la tarjeta se vea siempre, sube og-image.jpg junto a index.html
+  en el repositorio del hosting.
+
+RECORDATORIO DIARIO (Ajustes → Comportamiento):
+- "Recordatorio diario — 9:00 pm" (hora de Venezuela): notificación local
+  en el dispositivo para no terminar el día sin agradecer y rezar el Rosario.
+- Al activarlo, concede el permiso de notificaciones cuando el navegador lo
+  pida. El aviso suena con vibración; al tocarlo se abre la app.
+- Funciona mejor con la app instalada como PWA (Android/Chrome; en iOS hay
+  que instalarla a la pantalla de inicio y conceder notificaciones).
+
+PANTALLA ENCENDIDA Y VIBRACIÓN (Ajustes → Comportamiento):
+- "Mantener la pantalla encendida": Wake Lock mientras rezas (se libera al pausar).
+- "Vibrar al cambiar de oración": vibración corta en cada oración (móvil).
+
+INSTALAR COMO APP PWA (requiere sw.js + https, por ejemplo GitHub Pages):
+- Sube a https://alexanderjquintero.github.io/SantoRosario/ : index.html,
+  manifest.json, sw.js, og-image.jpg, icon-192.png, icon-512.png y
+  apple-touch-icon.png.
+- Chrome/Edge Android: "Instalar aplicación" en el menú del navegador.
+- Safari iOS: Compartir > "Añadir a pantalla de inicio".
+Una vez instalada, funciona sin conexión a internet.
+
+El botón "Descargar sistema completo (.ZIP)" está en Ajustes → Comportamiento
+y también funciona sin internet: genera el paquete completo (index.html +
+manifest.json + sw.js + og-image.jpg + iconos + LEEME.txt) al momento.
