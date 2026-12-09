@@ -829,6 +829,57 @@
     .formas-modal .msg-actions { padding: 0.85rem 1.05rem; }
     .formas-intro { padding: 0.7rem 1.05rem 0; font-size: 0.85rem; }
   }
+
+  /* ============ TOUR GUIADO ============ */
+  .tour-overlay { position: fixed; inset: 0; z-index: 200; }
+  .tour-spot {
+    position: absolute; z-index: 1; border-radius: 16px;
+    border: 2px solid var(--gold); pointer-events: none;
+    transition: left 0.28s ease, top 0.28s ease, width 0.28s ease, height 0.28s ease;
+    animation: tourPulse 1.9s ease-in-out infinite;
+  }
+  @keyframes tourPulse {
+    0%, 100% { box-shadow: 0 0 0 200vmax rgba(15,20,28,0.76), 0 0 0 0 rgba(184,145,47,0.5); }
+    50% { box-shadow: 0 0 0 200vmax rgba(15,20,28,0.76), 0 0 0 14px rgba(184,145,47,0); }
+  }
+  .tour-card {
+    position: absolute; z-index: 2;
+    width: min(380px, calc(100vw - 24px));
+    background: var(--card); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 1rem 1.1rem 0.9rem;
+  }
+  .tour-card.tour-center { left: 50% !important; top: 50% !important; transform: translate(-50%, -50%); }
+  .tour-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.45rem; }
+  .tour-badge {
+    font-size: 0.72rem; font-weight: bold; letter-spacing: 0.04em;
+    color: var(--primary); background: var(--primary-soft);
+    border-radius: 999px; padding: 0.18rem 0.6rem;
+  }
+  .tour-skip { background: none; border: none; cursor: pointer; font-size: 0.78rem; color: var(--ink-soft); padding: 0.15rem 0.3rem; }
+  .tour-skip:hover { color: var(--ink); text-decoration: underline; }
+  .tour-title { font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 0.35rem; }
+  .tour-text { font-size: 0.88rem; line-height: 1.55; color: var(--ink-soft); }
+  .tour-text b { color: var(--ink); }
+  .tour-dots { display: flex; gap: 0.32rem; margin: 0.7rem 0 0.65rem; flex-wrap: wrap; }
+  .tour-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border); border: none; padding: 0; cursor: pointer; transition: all 0.2s; }
+  .tour-dot.tour-dot-on { background: var(--gold); transform: scale(1.3); }
+  .tour-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+  .tour-btn {
+    border-radius: 999px; cursor: pointer; font-size: 0.85rem;
+    padding: 0.45rem 1rem; transition: all 0.2s;
+    border: 1px solid var(--border); background: transparent; color: var(--ink);
+  }
+  .tour-btn:hover { border-color: var(--primary); }
+  .tour-btn[disabled] { opacity: 0.35; cursor: default; border-color: var(--border); }
+  .tour-btn-main { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: bold; }
+  .tour-btn-main:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+  @media (max-width: 560px) {
+    .tour-card { padding: 0.85rem 0.95rem 0.8rem; }
+    .tour-title { font-size: 1.05rem; }
+    .tour-text { font-size: 0.84rem; }
+  }
 </style>
 </head>
 <body>
@@ -873,6 +924,10 @@
         <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.3" fill="currentColor"></circle><circle cx="12" cy="12" r="2.3" fill="currentColor"></circle><circle cx="12" cy="19" r="2.3" fill="currentColor"></circle></svg>
       </button>
       <div class="menu-pop" id="menu-pop" hidden="">
+        <button class="menu-item" id="mi-tour">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.9 8.1l-2.2 5.6-5.6 2.2 2.2-5.6z" fill="currentColor"></path></svg>
+          <span>Tour de la app</span>
+        </button>
         <button class="menu-item" id="mi-mensajes">
           <svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
           <span>Mensajes de la Virgen</span>
@@ -4621,6 +4676,7 @@ function init() {
   $('mi-tesoro').addEventListener('click', () => { closeMenu(); $('tesoro-overlay').hidden = false; });
   $('mi-dark').addEventListener('click', () => applyDark(!settings.dark));
   $('mi-wa').addEventListener('click', () => { closeMenu(); shareWhatsApp(); });
+  $('mi-tour').addEventListener('click', () => { closeMenu(); showTour(); });
 
   /* ---- Compartir el sistema por WhatsApp ---- */
   function siteUrl() {
@@ -4848,4 +4904,139 @@ function init() {
 }
 
 window.addEventListener('DOMContentLoaded', init);
-</script></body></html>
+
+/* ============================================================
+   TOUR GUIADO — recorre todo lo que la app puede hacer:
+   misterios, formas de rezar, voz guía, ajustes, mensajes,
+   tesoro y menú. Se muestra solo la primera vez y se puede
+   repetir desde Menú ⋮ → "Tour de la app".
+   ============================================================ */
+const TOUR_KEY = 'gospa_tour_v1';
+const TOUR_STEPS = [
+  { el: 'img-gospa-hero', t: 'Bienvenido a El Rosario de la Gospa',
+    d: 'Esta es tu <b>guía interactiva de oración</b> de la Comunidad MIR Venezuela: te acompaña cuenta por cuenta, marca tu avance en la camándula y reza contigo con una voz sincronizada palabra por palabra. Este recorrido rápido te muestra todo lo que puedes hacer.' },
+  { el: 'cards', t: '¿Qué misterio rezamos hoy?',
+    d: 'Elige entre <b>Gozosos, Luminosos, Dolorosos y Gloriosos</b>. El misterio del día ya viene elegido según el calendario de la Iglesia; toca cualquier tarjeta para cambiarlo. Cada misterio trae su ilustración y su meditación para vivirlo con calma.' },
+  { el: 'btn-formas', t: '11 formas de rezar',
+    d: 'Aquí escoges cómo rezar: el <b>Rosario de la Gospa</b> (la forma principal, María Reina de la Paz), Santo Rosario Tradicional, Rosario Corto, Desata los Nudos, Divina Misericordia, Liberación, Sagrado Corazón, Santo Niño Jesús, San José, Siete Dolores y Coronilla de San Miguel Arcángel. Toca «Cambiar» para verlas todas.' },
+  { el: 'btn-start', t: 'Comenzar o continuar',
+    d: '«Comenzar el Rosario» te lleva <b>oración por oración, en orden</b>, con el recorrido marcado en la camándula y una rosa 🌹 al completar. Si tu rosario queda a medias, «Continuar donde lo dejé» te devuelve exactamente a ese punto, aunque cierres la app.' },
+  { el: null, t: 'La voz que reza contigo',
+    d: 'Durante el rezo, ▶ reproduce la <b>voz guía grabada</b> — funciona sin internet — mientras ilumina la palabra actual; con ‹ › avanzas o vuelves, y también sirven la barra espaciadora y las flechas del teclado. Puedes elegir voz femenina o masculina, siempre al ritmo que tú elijas.' },
+  { el: 'settings-fab', t: 'Ajustes: tu oración a tu medida',
+    d: 'Toca el botón ⚙ (abajo a la derecha) y ajusta todo: <b>voz guía</b> (femenina, masculina o sin voz), <b>velocidad</b> de 30 a 250 palabras por minuto, <b>modo de lectura</b> y <b>música de fondo</b> (acordes internos offline, tus propios MP3 o YouTube). En «Comportamiento» activas el avance automático, la vibración al cambiar de oración, la pantalla encendida, el <b>recordatorio diario de 9:00 pm</b> (hora de Venezuela) y la descarga del sistema completo en ZIP.' },
+  { el: 'btn-mensajes-2', t: 'Mensajes de la Virgen',
+    d: 'Los <b>861 mensajes de la Reina de la Paz</b> en Medjugorje (1982–2026) con buscador y filtro por año. Cada día te espera uno al azar, y puedes <b>agregar mensajes nuevos</b> con su fecha: quedan guardados en tu dispositivo.' },
+  { el: 'btn-tesoro-2', t: 'Tesoro de oraciones',
+    d: 'Un cofre con oraciones para cada momento: a la <b>Reina de la Paz</b>, al Espíritu Santo y otras devociones breves. Ábrelo cuando quieras rezar algo corto fuera del rosario o acompañar tus decenas.' },
+  { el: 'btn-menu', t: 'El menú ⋮ lo reúne todo',
+    d: 'En los tres puntos de la esquina tienes el <b>Modo oscuro</b> para rezar de noche, <b>Compartir por WhatsApp</b> para enviar el enlace del sistema con su tarjeta, los Mensajes y el Tesoro, y este <b>Tour de la app</b> para repasarlo cuando quieras.' },
+  { el: null, t: 'Todo listo: ¡a rezar!',
+    d: 'Ya conoces todo: voces, ilustraciones, música, misterios, mensajes de la Gospa y tu avance siempre guardado… <b>todo sin internet</b>. Instala la app como PWA desde el menú de tu navegador para tenerla siempre a mano. Solo falta lo más importante: tomar tu rosario y dejarte acompañar hasta el «Amén» final. Que la Gospa te guarde la paz. <b>— Comunidad MIR Venezuela</b>' }
+];
+let tourStep = 0;
+
+function tourSet(i) {
+  tourStep = Math.max(0, Math.min(i, TOUR_STEPS.length - 1));
+  const st = TOUR_STEPS[tourStep];
+  $('tour-badge').textContent = 'Paso ' + (tourStep + 1) + ' de ' + TOUR_STEPS.length;
+  $('tour-title').textContent = st.t;
+  $('tour-text').innerHTML = st.d;
+  const dots = $('tour-dots');
+  dots.innerHTML = '';
+  TOUR_STEPS.forEach(function (_, k) {
+    const d = document.createElement('button');
+    d.className = 'tour-dot' + (k === tourStep ? ' tour-dot-on' : '');
+    d.title = 'Paso ' + (k + 1);
+    d.setAttribute('aria-label', 'Ir al paso ' + (k + 1));
+    d.addEventListener('click', function () { tourSet(k); });
+    dots.appendChild(d);
+  });
+  $('tour-prev').disabled = tourStep === 0;
+  $('tour-next').textContent = tourStep === TOUR_STEPS.length - 1 ? 'Amén · Comenzar' : 'Siguiente ›';
+  const target = st.el ? document.getElementById(st.el) : null;
+  if (target && target.getBoundingClientRect().width > 0) {
+    target.scrollIntoView({ block: 'center', behavior: 'auto' });
+  }
+  requestAnimationFrame(function () { requestAnimationFrame(tourPlace); });
+}
+
+function tourPlace() {
+  const st = TOUR_STEPS[tourStep];
+  const spot = $('tour-spot'), card = $('tour-card');
+  const target = st.el ? document.getElementById(st.el) : null;
+  if (target && target.getBoundingClientRect().width > 0) {
+    const r = target.getBoundingClientRect(), pad = 8;
+    spot.hidden = false;
+    spot.style.left = (r.left - pad) + 'px';
+    spot.style.top = (r.top - pad) + 'px';
+    spot.style.width = (r.width + pad * 2) + 'px';
+    spot.style.height = (r.height + pad * 2) + 'px';
+    card.classList.remove('tour-center');
+    card.style.left = ''; card.style.top = '';
+    const cw = card.offsetWidth, ch = card.offsetHeight;
+    /* usa el espacio real que hay encima y debajo del objetivo */
+    const gapA = r.top - 10, gapB = window.innerHeight - r.bottom - 10;
+    let top;
+    if (gapB >= ch + 6) top = r.bottom + 14;
+    else if (gapA >= ch + 6) top = r.top - ch - 14;
+    else top = (gapB >= gapA) ? window.innerHeight - ch - 12 : 12;
+    let left = r.left + r.width / 2 - cw / 2;
+    left = Math.max(12, Math.min(left, window.innerWidth - cw - 12));
+    card.style.left = left + 'px';
+    card.style.top = top + 'px';
+  } else {
+    spot.hidden = true;
+    card.classList.add('tour-center');
+    card.style.left = ''; card.style.top = '';
+  }
+}
+
+function showTour() {
+  try { localStorage.setItem(TOUR_KEY, '1'); } catch (e) {}
+  tourSet(0);
+  $('tour-overlay').hidden = false;
+}
+function tourNext() {
+  if (tourStep >= TOUR_STEPS.length - 1) tourClose(); else tourSet(tourStep + 1);
+}
+function tourPrev() { tourSet(tourStep - 1); }
+function tourClose() { $('tour-overlay').hidden = true; }
+
+window.addEventListener('DOMContentLoaded', function () {
+  $('tour-next').addEventListener('click', tourNext);
+  $('tour-prev').addEventListener('click', tourPrev);
+  $('tour-skip').addEventListener('click', tourClose);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('tour-overlay').hidden) tourClose();
+    if (!$('tour-overlay').hidden) {
+      if (e.code === 'Space' || e.key === 'ArrowRight') { e.preventDefault(); tourNext(); }
+      if (e.key === 'ArrowLeft') tourPrev();
+    }
+  });
+  window.addEventListener('resize', function () { if (!$('tour-overlay').hidden) tourPlace(); });
+  window.addEventListener('scroll', function () { if (!$('tour-overlay').hidden) tourPlace(); }, { passive: true });
+  /* Primera visita: el tour se muestra solo; se repite desde Menú ⋮ → Tour de la app */
+  let seen = false;
+  try { seen = !!localStorage.getItem(TOUR_KEY); } catch (e) {}
+  if (!seen) setTimeout(showTour, 900);
+});
+</script>
+<!-- ================= TOUR GUIADO ================= -->
+<div class="tour-overlay" id="tour-overlay" hidden>
+  <div class="tour-spot" id="tour-spot" hidden></div>
+  <div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-label="Tour de la app">
+    <div class="tour-head">
+      <span class="tour-badge" id="tour-badge">Paso 1 de 10</span>
+      <button class="tour-skip" id="tour-skip" title="Cerrar el tour">Saltar ✕</button>
+    </div>
+    <h3 class="tour-title" id="tour-title">—</h3>
+    <p class="tour-text" id="tour-text">—</p>
+    <div class="tour-dots" id="tour-dots"></div>
+    <div class="tour-nav">
+      <button class="tour-btn" id="tour-prev">‹ Anterior</button>
+      <button class="tour-btn tour-btn-main" id="tour-next">Siguiente ›</button>
+    </div>
+  </div>
+</div>
+</body></html>

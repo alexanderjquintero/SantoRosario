@@ -52,6 +52,16 @@ PANTALLA ENCENDIDA Y VIBRACIÓN (Ajustes → Comportamiento):
 - "Mantener la pantalla encendida": Wake Lock mientras rezas (se libera al pausar).
 - "Vibrar al cambiar de oración": vibración corta en cada oración (móvil).
 
+TOUR GUIADO DE LA APP (Menú ⋮ → "Tour de la app"):
+- La primera vez que entras, la app muestra sola un recorrido de 10 pasos
+  que explica todo lo que puedes hacer y cómo: los 4 misterios, las 11
+  formas de rezar, la voz guía y los controles, los ajustes completos
+  (velocidad, música, vibración, pantalla encendida, recordatorio de 9:00
+  pm), los mensajes de la Virgen, el tesoro de oraciones y el menú.
+- Cada paso ilumina el elemento de la pantalla al que se refiere.
+- Se puede repetir cuando quieras desde el menú de los 3 puntos (⋮)
+  → "Tour de la app". No vuelve a aparecer sola tras la primera visita.
+
 INSTALAR COMO APP PWA (requiere sw.js + https, por ejemplo GitHub Pages):
 - Sube a https://alexanderjquintero.github.io/SantoRosario/ : index.html,
   manifest.json, sw.js, og-image.jpg, icon-192.png, icon-512.png y
