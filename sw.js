@@ -1,6 +1,6 @@
-const CACHE_NAME = 'rosario-gospa-v7';
+const CACHE_NAME = 'rosario-gospa-v15';
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./', './index.html', './manifest.json'])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og-image.jpg'])).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -21,7 +21,12 @@ self.addEventListener('fetch', e => {
     );
     return;
   }
-  e.respondWith(caches.match(req).then(r => r || fetch(req).catch(() => caches.match('./index.html'))));
+  e.respondWith(caches.match(req).then(r => r || fetch(req).catch(() => {
+    /* respaldo offline solo para recursos del propio origen;
+       peticiones externas (YouTube, etc.) fallan de verdad sin conexión */
+    if (req.url.indexOf(self.location.origin) === 0) return caches.match('./index.html');
+    return Response.error();
+  })));
 });
 
 /* Recordatorio diario — 9:00 pm hora de Venezuela */

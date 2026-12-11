@@ -3,22 +3,43 @@ Comunidad MIR Venezuela
 
 Este archivo index.html ya contiene TODO dentro de sí:
 - Las 16 ilustraciones incrustadas en base64: la Gospa, los 4 grupos de
-  misterios y las 11 formas de rezar, cada una con su ilustración propia
+  misterios y las formas de rezar, cada una con su ilustración propia
   del mismo estilo devocional.
 - Las 55 voces guía grabadas de todas las oraciones y misterios (MP3 interno):
   suenan sin internet y sincronizadas palabra por palabra con el texto.
 - Los 861 mensajes de la Reina de la Paz (Medjugorje, 1982-2026), con opción
   de AGREGAR mensajes nuevos con su fecha (se guardan en el dispositivo).
-- 11 formas de rezar: el Rosario de la Gospa (principal, María Reina de la Paz)
-  más Santo Rosario Tradicional, Rosario Corto, Desata los Nudos, Divina
-  Misericordia, Liberación, Sagrado Corazón, Santo Niño Jesús, San José,
-  Siete Dolores y Coronilla de San Miguel Arcángel.
+- 12 formas de rezar: el Rosario de la Gospa (principal, María Reina de la Paz)
+  más Santo Rosario Tradicional, Rosario Extenso de 15 decenas, Rosario Corto,
+  Desata los Nudos, Divina Misericordia, Liberación, Sagrado Corazón, Santo
+  Niño Jesús, San José, Siete Dolores y Coronilla de San Miguel Arcángel.
 - Todos los estilos y scripts: no necesita internet para nada.
 
 CÓMO USARLO:
 1. Copia index.html (y opcionalmente manifest.json y sw.js) a cualquier carpeta.
 2. Ábrelo con doble clic en cualquier navegador (Chrome, Edge, Firefox, Safari).
 3. En el móvil: compártelo a "Guardar en archivos" y ábrelo con el navegador.
+
+ORDEN DEL REZO (secuencia real, según centromedjugorje.org):
+- El rosario COMIENZA en el CRUCIFIJO (Señal de la Santa Cruz).
+- El siguiente rezo va en la cuenta MÁS PRÓXIMA al crucifijo (Cuenta 1) y
+  con cada oración SE SUBE una cuenta: Cuenta 1 → Cuenta 5 (junto a la medalla).
+- En el Rosario de la Gospa las cinco cuentas del pendiente rezan:
+  Contrición, Credo, Ofrecimiento, Oración por la Paz y Consagración por Venezuela.
+- Cada decena sigue el orden del rosario real, siempre hacia adelante:
+  ANUNCIO del misterio → PADRENUESTRO (cuenta grande) → 10 AVEMARÍAS →
+  GLORIA (cuenta pequeña, al finalizar las Avemarías) → María, Madre de
+  Gracia → ¡Oh, buen Jesús! (rezos de cierre, en la cuenta del Gloria) →
+  SANTA MARÍA, REINA DE LA PAZ (la otra cuenta pequeña, cierre de la
+  decena). La cuenta grande siguiente recibe entonces el anuncio del
+  misterio nuevo y su Padrenuestro; nunca se vuelve a una cuenta ya rezada.
+- La MEDALLA central es la MEDALLA MILAGROSA (ovalada, de plata, con la
+  inscripción "¡Oh María, sin pecado concebida, ruega por nosotros que
+  recurrimos a Ti!") y ES una cuenta más del rosario: en ella se anuncia el
+  PRIMER misterio con su Padrenuestro (la cuenta grande del inicio se
+  retiró) y se reza la SALVE al final de todos los misterios. Tocando la
+  medalla vas a su oración más reciente (y si ya estás en ella, a la
+  siguiente).
 
 ORACIÓN GUIADA:
 - Pulsa ▶ y la voz lee la oración mientras la palabra actual se resalta.
@@ -54,7 +75,7 @@ PANTALLA ENCENDIDA Y VIBRACIÓN (Ajustes → Comportamiento):
 
 TOUR GUIADO DE LA APP (Menú ⋮ → "Tour de la app"):
 - La primera vez que entras, la app muestra sola un recorrido de 10 pasos
-  que explica todo lo que puedes hacer y cómo: los 4 misterios, las 11
+  que explica todo lo que puedes hacer y cómo: los 4 misterios, las 12
   formas de rezar, la voz guía y los controles, los ajustes completos
   (velocidad, música, vibración, pantalla encendida, recordatorio de 9:00
   pm), los mensajes de la Virgen, el tesoro de oraciones y el menú.
@@ -73,3 +94,97 @@ Una vez instalada, funciona sin conexión a internet.
 El botón "Descargar sistema completo (.ZIP)" está en Ajustes → Comportamiento
 y también funciona sin internet: genera el paquete completo (index.html +
 manifest.json + sw.js + og-image.jpg + iconos + LEEME.txt) al momento.
+
+
+================================================================
+NOVEDADES DE ESTA VERSIÓN (última actualización)
+================================================================
+1. SECUENCIA REAL del Rosario (según centromedjugorje.org — «Rezo del
+   Santo Rosario» de Medjugorje): cada decena se reza ahora en el orden
+   del rosario real: Padrenuestro → 10 Avemarías → Gloria → María, Madre
+   de Gracia → ¡Oh, buen Jesús! → Santa María, Reina de la Paz. Las dos
+   cuentas pequeñas de cada decena van DETRÁS de las Avemarías: una para
+   el Gloria (con los rezos de cierre) y otra para la invocación a la
+   Reina de la Paz. Los cierres ya no saltan a la cuenta grande
+   siguiente: el rezo avanza siempre hacia adelante. Corregido en el
+   Rosario de la Gospa, en el Extenso de 15 decenas y en el Corto.
+
+2. CAMÁNDULA NATURAL, ya no un aro rígido: cada cuenta cuelga ahora de
+   un hilo flexible con caída orgánica (simulación ligera de gravedad y
+   holgura irregular), el hilo se dibuja atravesando las cuentas y el
+   rosario entero se balancea suavemente como sostenido por su punta,
+   con el crucifijo oscilando colgado de su anilla (respeta la
+   preferencia de "menos movimiento" del sistema).
+
+3. Ficha verificable del misterio: al tocar una tarjeta de misterio en el
+   inicio (además de elegirlo) se abre una ventana con su información
+   verificable: meditación, PASAJE BÍBLICO de cada misterio (con el libro
+   completo: Lucas, Mateo, Juan…) y el FRUTO del misterio según la Carta
+   Apostólica «Rosarium Virginis Mariae» de San Juan Pablo II (2002),
+   con el botón "Rezar ahora".
+
+4. Botón "Formas de rezar" con fuente verificable: al elegir cualquier
+   forma dentro del modal se muestra su información y su fuente
+   (Pío V 1569, Diario de Santa Faustina, Servitas/Benedicto XIII 1727,
+   San Miguel/Pío IX 1851, Patris corde 2020, etc.).
+
+5. Rosario Extenso · 15 decenas (nueva forma): el Rosario COMPLETO de la
+   tradición (Gozosos + Dolorosos + Gloriosos seguidos, las 150 Aves del
+   Salterio de María). La barra superior indica "Decena N de 15" y las
+   cinco cuentas del pendiente hacen la entrada. La camándula física se
+   recorre 3 veces, como en el rosario real.
+
+6. Orden del rezo corregido: el rosario empieza en el CRUCIFIJO y el
+   siguiente rezo va en la cuenta MÁS PRÓXIMA a la cruz, subiendo con
+   cada oración (Cuenta 1 → Cuenta 5). Las flechas de la camándula ahora
+   apuntan hacia ARRIBA y los rótulos de cada cuenta indican su número.
+
+7. Barra superior (praybar) visible en pantallas pequeñas: el bloque que
+   indica la DECENA y la cuenta ya no se oculta en el móvil; pasa a una
+   segunda fila compacta, junto al "Paso N de M" (cuántos rezos van del
+   total).
+
+8. Ajustes en acordeón excluyente: al abrir Ajustes, TODAS las secciones
+   están cerradas y solo puede estar abierta una a la vez, para que el
+   panel no se haga tan largo.
+
+9. Control escalonado (− / valor / +) para la velocidad de la voz y el
+   volumen de la música: ya no hay barra deslizante en absoluto. Un toque
+   cambia un paso; mantener pulsado acelera; también responde a las
+   flechas del teclado y anuncia su valor a lectores de pantalla.
+
+10. Sesiones excluyentes: la ficha de misterio participa del mismo sistema
+   — abrir cualquier ventana/panel cierra las demás.
+
+11. Caché del Service Worker v12 → v13: quienes ya tenían la app guardada
+   reciben esta versión nueva automáticamente en GitHub Pages.
+
+
+================================================================
+VERSIONES ANTERIORES
+================================================================
+- Efecto cristal (glassmorphism) en todas las ventanas y paneles.
+- Banner/botón de instalación PWA: se convierte en botón "Instalar" real
+  cuando el navegador lo permite (beforeinstallprompt).
+- Menú de 3 puntos con fondo más opaco y legible.
+- Cierres de decena integrados en la cuenta del Padre Nuestro (cambian de
+  color: dorado → ámbar → azul al completar).
+- Icono de ajustes tipo "controles de mezcla", voz guía solo femenina.
+- Correcciones previas: ZIP del tour, etiqueta de decenas por forma,
+  racha por hora de Venezuela, voz de respaldo del navegador, plegado de
+  camándula en móvil, archivo optimizado (11.4 MB → 6.7 MB) resistente a
+  visores con límite de tamaño, y Service Worker en caché v11.
+- Versiones intermedias: medalla con tres aros conectados al inicio y al
+  fin de las cuentas, cierre de decena siempre hacia adelante, cuenta
+  grande del primer misterio retirada, cuentas pequeñas del Gloria y de
+  la Reina de la Paz, Service Worker en caché v12.
+
+EFECTOS VISUALES DE LA CAMÁNDULA (v13):
+- La camándula ya NO se mueve de lado a lado: queda firme y serena.
+- La cuenta activa NO cambia a color naranja: alrededor de cada elemento
+  (cuentas, medalla y crucifijo) titila un destello de luz amarilla.
+- Al tocar CUALQUIER cuenta, un aviso indica qué oración se reza en ella.
+- Las cuentas usan una textura de madera real (imagen incrustada en el
+  propio sistema), cada tipo con su tinte: clara (Ave María), nogal
+  (Padrenuestro), roble dorado (cierre de decena) y ábalo claro
+  (Reina de la Paz).
