@@ -4,7 +4,7 @@
    - Núcleo (html/css/js/iconos): precacheado en la instalación (~400 KB).
    - Voces e ilustraciones (assets/): se guardan en caché la PRIMERA vez que
      se usan (cache-first), para no descargar 4 MB antes de tiempo. */
-const CACHE_NAME = 'rosario-gospa-modular-v18';
+const CACHE_NAME = 'rosario-gospa-modular-v19';
 const PRECACHE = [
   "./",
   "./index.html",
@@ -23,6 +23,7 @@ const PRECACHE = [
   "js/11-voces-6.js",
   "js/12-voces-7.js",
   "js/13-voces-8.js",
+  "js/14-camandula.js",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",

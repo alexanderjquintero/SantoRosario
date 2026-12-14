@@ -76,6 +76,10 @@
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.9 8.1l-2.2 5.6-5.6 2.2 2.2-5.6z" fill="currentColor"></path></svg>
           <span>Tour de la app</span>
         </button>
+        <button class="menu-item" id="mi-camandula">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="1.7 2.6"></circle><path d="M12 17.5v4.5M9.4 19.8h5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+          <span>Camándula interactiva</span>
+        </button>
         <button class="menu-item" id="mi-mensajes">
           <svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
           <span>Mensajes de la Virgen</span>
@@ -380,6 +384,27 @@
   </div>
 </div>
 
+<!-- ================= CAMÁNDULA INTERACTIVA (MODO LIBRE) ================= -->
+<div class="cam-screen" id="cam-screen" hidden="">
+  <canvas id="cam-canvas"></canvas>
+  <div class="cam-hud" id="cam-hud">
+    <h2>Camándula interactiva</h2>
+    <p>Arrastra cualquier cuenta o el crucifijo</p>
+  </div>
+  <button class="cam-close" id="cam-close" aria-label="Volver a la app" title="Volver a la app">✕</button>
+  <div class="cam-pill">
+    <button type="button" id="cam-reacomodar" title="Reacomodar la camándula en su postura circular perfecta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+      <span>Reacomodar</span>
+    </button>
+    <span class="cam-pill-sep"></span>
+    <button type="button" id="cam-hud-toggle" title="Mostrar u ocultar la leyenda" aria-label="Mostrar u ocultar la leyenda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+    </button>
+  </div>
+</div>
+<!-- ================= /CAMÁNDULA INTERACTIVA ================= -->
+
 <!-- ================= INFO: INSTALAR COMO APP (PWA) ================= -->
 <div class="modal-overlay" id="pwa-info" hidden="">
   <div class="tesoro-modal" role="dialog" aria-modal="true" aria-label="Instalar como app">
@@ -546,4 +571,5 @@
 <script defer src="js/11-voces-6.js"></script>
 <script defer src="js/12-voces-7.js"></script>
 <script defer src="js/13-voces-8.js"></script>
+<script defer src="js/14-camandula.js"></script>
 </body></html>
