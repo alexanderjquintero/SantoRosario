@@ -2144,7 +2144,7 @@ let VOL_SLIDER = null;
 
 /* Al abrir una sesión (panel o modal) se cierran las demás */
 function closeAllSessions(except) {
-  const ids = ['settings-panel', 'menu-pop', 'tesoro-overlay', 'msg-overlay', 'formas-overlay', 'misterio-overlay', 'preplay-overlay', 'tour-overlay', 'pwa-info'];
+  const ids = ['settings-panel', 'menu-pop', 'tesoro-overlay', 'msg-overlay', 'formas-overlay', 'misterio-overlay', 'preplay-overlay', 'tour-overlay', 'pwa-info', 'cam-screen'];
   ids.forEach(id => {
     if (id === except) return;
     const el = $(id);
@@ -2931,6 +2931,7 @@ const ARCHIVOS_PAQUETE = [
   "js/11-voces-6.js",
   "js/12-voces-7.js",
   "js/13-voces-8.js",
+  "js/14-camandula.js",
   "assets/img/wood-textura.png",
   "assets/img/og-image.jpg",
   "assets/img/medalla.webp",
