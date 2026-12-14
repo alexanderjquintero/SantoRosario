@@ -1,18 +1,22 @@
 // ============================================================================
 // Service Worker — El Rosario de la Gospa (PWA optimizada para GitHub Pages)
+// Estrategia tolerante: no falla la instalación si falta algún archivo opcional
 // ============================================================================
 const CACHE_NAME = 'rosario-gospa-v16';
+
 const SHELL_URLs = [
   './',
   './index.html',
   './manifest.json',
   './css/style.css',
+  './js/config.js',
   './js/app.js',
+  './js/rosario.js',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png',
-  './og-image.jpg'
+  './apple-touch-icon.png'
 ];
+
 const DATA_URLs = [
   './data/oraciones.js',
   './data/conjuntos.js',
@@ -21,11 +25,31 @@ const DATA_URLs = [
   './data/modos.js'
 ];
 
-// Instalar: precache del shell (HTML, CSS, JS base, iconos)
+// Archivos opcionales (se intentan cachear pero no fallan si no existen)
+const OPTIONAL_URLs = [
+  './icon-72.png',
+  './icon-96.png',
+  './icon-128.png',
+  './icon-144.png',
+  './icon-152.png',
+  './icon-384.png',
+  './icon-maskable-512.png',
+  './og-image.jpg'
+];
+
+// Instalar: precache del shell (obligatorios) + opcionales (tolerantes)
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(SHELL_URLs);
+      return cache.addAll(SHELL_URLs).then(() => {
+        // Intentar cachear opcionales, ignorar errores individuales
+        const opcionales = OPTIONAL_URLs.map((url) => {
+          return fetch(url).then((res) => {
+            if (res.ok) return cache.put(url, res.clone());
+          }).catch(() => { /* opcional no disponible, ignorar */ });
+        });
+        return Promise.all(opcionales);
+      });
     }).then(() => self.skipWaiting())
   );
 });
@@ -45,8 +69,9 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
+  const pathname = url.pathname;
 
-  // 1. Navegación (HTML): red primero, caché como respaldo (actualizaciones al instante en GitHub Pages)
+  // 1. Navegación (HTML): red primero, caché como respaldo
   if (req.mode === 'navigate' || req.destination === 'document') {
     e.respondWith(
       fetch(req).then((res) => {
@@ -60,8 +85,12 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 2. Archivos estáticos del shell (CSS, JS, imágenes del tema): caché primero
-  if (SHELL_URLs.some((u) => url.pathname.endsWith(u.slice(1)) || url.pathname === u)) {
+  // 2. Archivos estáticos del shell: caché primero, red como respaldo
+  const esShell = SHELL_URLs.some((u) => {
+    const target = u.startsWith('./') ? u.slice(2) : u;
+    return pathname === '/' + target || pathname.endsWith('/' + target);
+  });
+  if (esShell) {
     e.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;
@@ -77,8 +106,12 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 3. Datos (oraciones, mensajes, etc.): red primero, caché como respaldo (offline)
-  if (DATA_URLs.some((u) => url.pathname.endsWith(u.slice(2)))) {
+  // 3. Datos (módulos JS de data/): red primero, caché como respaldo (offline)
+  const esData = DATA_URLs.some((u) => {
+    const target = u.startsWith('./') ? u.slice(2) : u;
+    return pathname.endsWith(target);
+  });
+  if (esData) {
     e.respondWith(
       fetch(req).then((res) => {
         if (res.ok) {
@@ -91,12 +124,11 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 4. Cualquier otro recurso (imágenes, audio, fuentes): caché primero, red si no hay
+  // 4. Cualquier otro recurso (imágenes, audio, fuentes): caché primero
   e.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
       return fetch(req).catch(() => {
-        // Offline y no está en caché: devuelve respaldo mínimo o error
         return new Response('Recurso no disponible sin conexión', { status: 503 });
       });
     })

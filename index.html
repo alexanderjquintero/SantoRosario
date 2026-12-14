@@ -156,7 +156,7 @@
   <div class="bottom-dock" id="bottom-dock">
     <div class="settings-panel" id="settings-panel" hidden>
       <div class="mp-head"><span class="mp-title">Ajustes</span><button class="mp-close" id="settings-close" aria-label="Cerrar">✕</button></div>
-      <details class="set-section"><summary>Voz guía</summary><div class="set-sec-body"><div class="chip-chip" id="voice-chips"></div></div></details>
+      <details class="set-section"><summary>Voz guía</summary><div class="set-sec-body"><div id="voice-chips"></div></div></details>
       <details class="set-section"><summary>Velocidad</summary><div class="set-sec-body"><div class="stepper" id="spd-stepper"><button class="st-btn" data-dir="-1">−</button><div class="st-mid"><b id="spd-num">60</b><small>pal/min</small></div><button class="st-btn" data-dir="1">+</button></div></div></details>
     </div>
     <div class="controls">
@@ -169,8 +169,12 @@
     </div>
   </div>
 
-  <!-- Carga modular: datos primero, luego lógica -->
+  <!-- Carga modular: configuración, lógica principal y rosario -->
   <script type="module" src="./js/config.js"></script>
   <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/rosario.js"></script>
+  <script type="module" src="./js/rosario-visual.js"></script>
+  <script type="module" src="./js/audio.js"></script>
+  <script type="module" src="./js/ui-modales.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
   "name": "El Rosario de la Gospa — MIR Venezuela",
   "short_name": "Rosario Gospa",
-  "description": "Guía interactiva paso a paso para rezar el Santo Rosario. Funciona 100% sin conexión. Voz guía, misterios, mensajes y más.",
+  "description": "Guía interactiva paso a paso para rezar el Santo Rosario. Funciona 100% sin conexión. Comunidad MIR Venezuela.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -11,22 +11,6 @@
   "lang": "es_VE",
   "dir": "ltr",
   "categories": ["lifestyle", "religion", "spirituality"],
-  "screenshots": [
-    {
-      "src": "screenshot-start.png",
-      "sizes": "390x844",
-      "type": "image/png",
-      "label": "Pantalla de inicio",
-      "platform": "mobile"
-    },
-    {
-      "src": "screenshot-rezar.png",
-      "sizes": "390x844",
-      "type": "image/png",
-      "label": "Rezando el rosario",
-      "platform": "mobile"
-    }
-  ],
   "icons": [
     {
       "src": "icon-72.png",
@@ -65,12 +49,6 @@
       "purpose": "any"
     },
     {
-      "src": "icon-384.png",
-      "sizes": "384x384",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
@@ -105,6 +83,5 @@
       "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     }
   ],
-  "related_applications": [],
   "prefer_related_applications": false
 }
