@@ -2144,7 +2144,7 @@ let VOL_SLIDER = null;
 
 /* Al abrir una sesión (panel o modal) se cierran las demás */
 function closeAllSessions(except) {
-  const ids = ['settings-panel', 'menu-pop', 'tesoro-overlay', 'msg-overlay', 'formas-overlay', 'misterio-overlay', 'preplay-overlay', 'tour-overlay'];
+  const ids = ['settings-panel', 'menu-pop', 'tesoro-overlay', 'msg-overlay', 'formas-overlay', 'misterio-overlay', 'preplay-overlay', 'tour-overlay', 'pwa-info'];
   ids.forEach(id => {
     if (id === except) return;
     const el = $(id);
@@ -3066,6 +3066,67 @@ function pwaRefresh() {
   if (hint) hint.textContent = 'Un toque y queda en tu pantalla de inicio: funciona sin internet, con la voz guía y las imágenes incluidas.';
 }
 
+/* Modal «Instalar como app»: el botón del menú SIEMPRE responde.
+   Si el navegador ofrece el instalador nativo (beforeinstallprompt) se lanza;
+   si no —iframe de previsualización, archivo local, iOS Safari, Firefox—
+   se explica cómo instalar según el dispositivo del usuario. */
+function pwaPromptNow() {
+  if (!PWA_EVT) return false;
+  const evt = PWA_EVT;
+  PWA_EVT = null;
+  const alFinal = () => { try { pwaRefresh(); } catch (err) {} };
+  try {
+    const lanzado = evt.prompt();
+    Promise.resolve(lanzado).then(() => Promise.resolve(evt.userChoice)).then(choice => {
+      if (choice && choice.outcome === 'accepted') {
+        try { localStorage.setItem('gospa_pwa_aviso', 'off'); } catch (err) {}
+      }
+      alFinal();
+    }).catch(() => { openPwaInfo(); alFinal(); }); /* si el instalador falla, se explica cómo instalar */
+    return true;
+  } catch (err) {
+    openPwaInfo(); /* el navegador no pudo abrir el diálogo: modal informativo */
+    return false;
+  }
+}
+function openPwaInfo() {
+  const ov = document.getElementById('pwa-info');
+  if (!ov) return;
+  const body = document.getElementById('pwa-info-body');
+  const ok = document.getElementById('pwa-info-ok');
+  if (!body || !ok) return;
+  let enIframe = false;
+  try { enIframe = window.self !== window.top; } catch (err) { enIframe = true; }
+  const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const li = t => '<li style="margin:0.3rem 0;">' + t + '</li>';
+  const p = t => '<p style="margin:0.25rem 0 0.55rem;">' + t + '</p>';
+  const ol = n => '<ol style="margin:0.15rem 0 0.6rem; padding-left:1.25rem;">' + n + '</ol>';
+  ok.hidden = true;
+  if (pwaStandalone()) {
+    body.innerHTML = p('<b>Ya estás usando la app instalada.</b> El Rosario funciona sin internet: la voz guía, las imágenes y los mensajes ya viven dentro de la app.');
+  } else if (PWA_EVT) {
+    body.innerHTML = p('Un toque y el Rosario queda instalado en tu dispositivo: funciona sin internet, con la voz guía y las imágenes incluidas.');
+    ok.hidden = false;
+  } else if (location.protocol === 'file:') {
+    body.innerHTML = p('El Rosario está abierto como <b>archivo local</b> y los navegadores solo instalan páginas servidas por internet (https).') +
+      p('Para instalarlo: abre la <b>dirección pública del Rosario</b> (por ejemplo, su página de GitHub Pages) en el navegador y vuelve a tocar <b>«Instalar como app (PWA)»</b>.');
+  } else if (enIframe) {
+    body.innerHTML = p('Esta vista está <b>dentro de otra página</b> (previsualización integrada) y el navegador no permite instalar desde aquí.') +
+      p('Para instalarlo: abre el Rosario en <b>su propia pestaña</b> —su dirección propia, fuera de este marco— y vuelve a tocar <b>«Instalar como app (PWA)»</b>.');
+  } else if (esIOS) {
+    body.innerHTML = p('En iPhone/iPad la instalación se hace desde el menú Compartir de Safari:') +
+      ol(li('Toca el botón <b>Compartir</b> (el cuadrado con la flecha ↑).') + li('Elige <b>«Añadir a pantalla de inicio»</b>.') + li('Confirma con <b>«Añadir»</b>.')) +
+      p('Queda como una app más en tu pantalla y también funciona sin internet.');
+  } else if (/android/i.test(navigator.userAgent)) {
+    body.innerHTML = p('En Android la instalación está en el menú del navegador (Chrome):') +
+      ol(li('Toca el menú <b>⋮</b> (arriba a la derecha).') + li('Elige <b>«Instalar app»</b> o <b>«Añadir a pantalla de inicio»</b>.') + li('Confirma con <b>«Instalar»</b>.'));
+  } else {
+    body.innerHTML = p('Para instalarlo en el ordenador:') +
+      ol(li('Mira el <b>extremo derecho de la barra de direcciones</b>.') + li('Toca el icono de instalar (un monitor con flecha ↓) o abre el menú <b>⋮</b> → «Instalar página como app».') + li('Confirma la instalación.'));
+  }
+  ov.hidden = false;
+}
+
 /* Redibuja la camándula con la forma del modo actual (gospa = 5 decenas clásicas) */
 /* Indica que se reza en la cuenta tocada (cualquier cuenta, medalla o cruz) */
 let beadInfoTimer = null, beadInfoTimer2 = null;
@@ -3305,11 +3366,14 @@ function init() {
   $('mi-tour').addEventListener('click', () => { closeMenu(); showTour(); });
   $('mi-instalar').addEventListener('click', () => {
     closeMenu();
-    if (PWA_EVT) { try { PWA_EVT.prompt(); } catch (e) {} PWA_EVT = null; return; }
-    /* El aviso solo se muestra cuando el navegador permite instalar */
-    try { localStorage.removeItem('gospa_pwa_aviso'); } catch (e) {}
-    pwaRefresh();
+    /* El botón siempre responde: instalador directo si el navegador
+       lo permite; si no, modal con las instrucciones del dispositivo. */
+    if (PWA_EVT && !pwaStandalone()) { pwaPromptNow(); return; }
+    openPwaInfo();
   });
+  $('pwa-info-close').addEventListener('click', () => { $('pwa-info').hidden = true; });
+  $('pwa-info-cerrar').addEventListener('click', () => { $('pwa-info').hidden = true; });
+  $('pwa-info-ok').addEventListener('click', () => { $('pwa-info').hidden = true; pwaPromptNow(); });
 
   /* ---- Compartir el sistema por WhatsApp ---- */
   function siteUrl() {

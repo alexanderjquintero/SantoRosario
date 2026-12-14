@@ -70,3 +70,10 @@ PREGUNTAS FRECUENTES:
 - ¿Cambio el cache? Cualquier cambio de archivos exige subir el número de
   CACHE_NAME en sw.js (v17 → v18) para que los usuarios reciban la versión
   nueva. Ver DESARROLLO.md.
+
+NOVEDAD (botón «Instalar como app (PWA)» del menú de 3 puntos):
+- Antes el botón quedaba mudo cuando el navegador no ofrecía el instalador.
+- Ahora SIEMPRE responde: lanza el instalador nativo si el navegador lo
+  permite y, si no, abre una ventana con las instrucciones exactas según el
+  dispositivo (iPhone/iPad, Android, ordenador, vista integrada o archivo
+  local). Si el instalador falla a mitad de camino, también cae a esa ventana.
