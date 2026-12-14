@@ -58,7 +58,7 @@ html = html.replace(link, '<style>' + css + '</style>')
 
 # ---------------------------------------------------------------- re-insertar scripts
 tags = re.findall(r'<script defer src="js/([^"]+)"></script>', html)
-assert len(tags) == 13, f'esperaba 13 scripts, hay {len(tags)}'
+assert len(tags) == 14, f'esperaba 14 scripts, hay {len(tags)}'
 for nombre in tags:
     cuerpo = volver_seguro(open(os.path.join(pkg, 'js', nombre), encoding='utf-8').read())
     html = html.replace(f'<script defer src="js/{nombre}"></script>',
