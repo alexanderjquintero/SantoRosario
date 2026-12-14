@@ -1,0 +1,72 @@
+EL ROSARIO DE LA GOSPA — EDICIÓN MODULAR (100% offline tras la primera visita)
+Comunidad MIR Venezuela
+
+Esta es la edición MODULAR del sistema: el mismo Rosario completo, pero
+organizado en archivos separados para que sea fácil de mantener, más rápido
+de cargar y más ligero de descargar.
+
+ARCHIVOS DEL SISTEMA (sube TODOS al mismo lugar, sin cambiar la estructura):
+  index.html ....................... solo la estructura de la página (35 KB)
+  css/estilos.css .................. todos los estilos
+  js/01-arranque.js ................ helper de ilustraciones y respaldo SVG
+  js/02-datos-rezos.js ............. textos de las oraciones, 12 formas,
+                                     frutos de los misterios, tesoro de rezos
+  js/03-datos-mensajes.js .......... los 861 mensajes de la Reina de la Paz
+  js/04-motor.js ................... el motor: oración guiada, camándula SVG,
+                                     modales, ajustes, PWA, empaquetador ZIP
+  js/05-ilustraciones.js ........... mapa de ilustraciones (rutas a assets/img)
+  js/06..13-voces-1..8.js .......... registro de las 55 voces guía (rutas)
+  assets/img/*.jpg|webp|png ........ 20 ilustraciones y texturas (archivos reales)
+  assets/audio/*.mp3 ............... las 55 voces grabadas (archivos reales)
+  manifest.json, sw.js ............. instalación como app (PWA) y caché offline
+  icon-192.png, icon-512.png,
+  apple-touch-icon.png, og-image.jpg  iconos y tarjeta social
+  DESARROLLO.md .................... guía para editar y mejorar el sistema
+
+VENTAJAS DE ESTA EDICIÓN:
+- Ligereza: el paquete pesa ~5.1 MB frente a ~6.5 MB del archivo único
+  (base64 infla un 33%; aquí todo viaja como archivo real).
+- Velocidad: el navegador solo analiza 35 KB de HTML; el núcleo (html+css+js,
+  ~400 KB) se cachea en la primera visita; las voces e ilustraciones se van
+  guardando la primera vez que se usan. Las visitas siguientes son casi
+  instantáneas, incluso sin internet (Service Worker).
+- Mantenimiento: cada cosa está en su archivo. Para cambiar un texto, una voz
+  o una imagen no hay que buscar en un monolito de 6.5 MB.
+  Ver DESARROLLO.md para la guía completa.
+
+CÓMO USARLO:
+1. Sube TODA la carpeta (con su estructura interna) a GitHub Pages, Netlify
+   o cualquier hosting estático: la raíz debe quedar con index.html,
+   css/, js/, assets/, manifest.json y sw.js en el mismo nivel.
+2. Ábrelo en el navegador. Para la app instalable (PWA) se requiere https
+   (GitHub Pages lo trae de fábrica) o localhost.
+3. También funciona abriendo index.html con doble clic, aunque algunos
+   navegadores restringen audio/voz por file://; para todo el potencial,
+   sírvelo con cualquier servidor estático.
+
+EDICIÓN DE ARCHIVO ÚNICO:
+- ¿Necesitas la versión de UN solo archivo (6.5 MB, para compartir por
+  WhatsApp o abrir con doble clic)? Edita los módulos y regenera:
+      python3 herramientas/construir_monolitico.py
+  (une todo en index-monolitico.html; también está en el ZIP de Ajustes)
+
+ORDEN DEL REZO Y FUNCIONES:
+  Idénticos a la edición de archivo único: comienza en el CRUCIFIJO, cada
+  decena reza ANUNCIO → PADRENUESTRO → 10 AVEMARÍAS → GLORIA → Madre de
+  Gracia → ¡Oh, buen Jesús! → SANTA MARÍA, REINA DE LA PAZ. La cuenta grande
+  queda DENTRO de las dos cuentas pequeñas decorativas (Gloria por delante,
+  Reina de la Paz por detrás). Antes de presionar play el sistema pregunta
+  la versión de las letanías (corta/larga) y si se quitan los rezos de cierre
+  tras cada Gloria. La ficha del misterio durante las Avemarías es compacta
+  (imagen 40% + título 60%). Camándula de madera real, halo amarillo en la
+  cuenta activa, aviso anclado a cada cuenta tocada, sin arrastre ni flechas.
+
+PREGUNTAS FRECUENTES:
+- ¿Puedo renombrar archivos? Solo si actualizas las referencias en
+  index.html (js/), js/05 y js/06..13, y la lista ARCHIVOS_PAQUETE en
+  js/04-motor.js. Mejor no renombrar.
+- ¿Agrego una voz nueva? Assets/audio/mi_voz.mp3 + registro en js/06..13
+  (mira DESARROLLO.md, sección "Agregar una voz").
+- ¿Cambio el cache? Cualquier cambio de archivos exige subir el número de
+  CACHE_NAME en sw.js (v17 → v18) para que los usuarios reciban la versión
+  nueva. Ver DESARROLLO.md.
