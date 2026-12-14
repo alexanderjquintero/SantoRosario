@@ -15,7 +15,7 @@ export const CONFIG = {
 export const DATA_PATHS = {
   oraciones: './data/oraciones.js',
   conjuntos: './data/conjuntos.js',
-  mensajes: './data/mensajes.js',
+  mensajes: './data/mensajes-completos.js',
   tesoro: './data/tesoro.js',
   modos: './data/modos.js'
 };
