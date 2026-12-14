@@ -419,7 +419,7 @@ function finalizarRosario() {
 // -----------------------------------------------------------
 // Control de voz guía
 // -----------------------------------------------------------
-export function setVozHabilitada(habilitada) {
+function setVozHabilitada(habilitada) {
   vozHabilitada = habilitada;
   if (!habilitada) {
     detenerVoz();
